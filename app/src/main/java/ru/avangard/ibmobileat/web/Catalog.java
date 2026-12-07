@@ -8,15 +8,19 @@ import org.junit.platform.launcher.TestIdentifier;
 import org.junit.platform.launcher.core.LauncherDiscoveryRequestBuilder;
 import org.junit.platform.launcher.core.LauncherFactory;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.util.MultiValueMap;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.io.IOException;
 import java.lang.annotation.Annotation;
 import java.util.*;
 
 import static java.util.stream.Collectors.*;
 import static org.junit.platform.commons.support.AnnotationSupport.findAnnotation;
 import static org.junit.platform.engine.discovery.DiscoverySelectors.selectPackage;
+import static org.springframework.http.HttpStatus.*;
 
 @Controller
 public class Catalog {
@@ -25,8 +29,10 @@ public class Catalog {
 
     private final Map<String, Map<String, List<Row>>> groups;
     private final List<String> features;
+    private final Runs runs;
 
-    Catalog() {
+    Catalog(Runs runs) {
+        this.runs = runs;
         var request = LauncherDiscoveryRequestBuilder.request()
                 .selectors(selectPackage("ru.avangard.ibmobileat.tests")).build();
         var plan = LauncherFactory.create().discover(request);
@@ -41,6 +47,8 @@ public class Catalog {
     private static Row row(TestIdentifier test) {
         var source = (MethodSource) test.getSource().orElseThrow();
         var tags = test.getTags();
+        if (tags.contains(TestTag.create("prod")) && tags.contains(TestTag.create("preprod")))
+            throw new IllegalStateException("Указано несколько контуров: " + test.getUniqueId());
         var env = tags.contains(TestTag.create("prod")) ? "prod"
                 : tags.contains(TestTag.create("preprod")) ? "preprod" : "dev";
         var epic = label(source, Epic.class).map(Epic::value).orElse("Без эпика");
@@ -61,7 +69,23 @@ public class Catalog {
     }
 
     @GetMapping("/runs")
-    ModelAndView runs() {
-        return new ModelAndView("index", "runsPage", true);
+    ModelAndView runs() throws IOException {
+        return new ModelAndView("index", Map.of("runsPage", true, "runs", runs.list()));
+    }
+
+    @PostMapping("/runs")
+    String start(@RequestParam MultiValueMap<String, String> form) throws IOException {
+        var ids = Set.copyOf(form.getOrDefault("methods", List.of()));
+        var rows = groups.values().stream().flatMap(group -> group.values().stream())
+                .flatMap(Collection::stream).filter(row -> ids.contains(row.id())).toList();
+
+        if (rows.isEmpty() || rows.size() != ids.size())
+            throw new ResponseStatusException(BAD_REQUEST);
+        if (rows.stream().anyMatch(row -> !row.env().equals("dev")
+                && !"on".equals(form.getFirst(row.env()))))
+            throw new ResponseStatusException(FORBIDDEN);
+        if (!runs.start(form.getFirst("name"), rows))
+            throw new ResponseStatusException(CONFLICT);
+        return "redirect:/runs";
     }
 }

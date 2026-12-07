@@ -1,0 +1,197 @@
+{
+  "$schema" : "http://json-schema.org/draft-04/schema#",
+  "oneOf" : [
+    {
+      "type" : "object",
+      "properties" : {
+        "history" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "operDate" : { "type" : "string" },
+              "srcType" : { "type" : "string" },
+              "srcId" : { "type" : "integer" },
+              "operType" : { "type" : "string" },
+              "docStatus" : { "type" : "string" },
+              "debitOrCredit" : { "type" : "string" },
+              "acc" : { "type" : "string" },
+              "accCred" : { "type" : "string" },
+              "receiver" : { "type" : "string" },
+              "descr" : { "type" : "string" },
+              "amount" : { "type" : "number" },
+              "amountCurr" : { "type" : "string" },
+              "amountComm" : { "type" : "number" },
+              "details" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "object",
+                  "properties" : {
+                    "operDate" : { "type" : "string" },
+                    "srcType" : { "type" : "string" },
+                    "operType" : { "type" : "string" },
+                    "docStatus" : { "type" : "string" },
+                    "debitOrCredit" : { "type" : "string" },
+                    "acc" : { "type" : "string" },
+                    "descr" : { "type" : "string" },
+                    "amount" : { "type" : "number" },
+                    "amountCurr" : { "type" : "string" },
+                    "amountComm" : { "type" : "number" },
+                    "totalAmount" : { "type" : "number" },
+                    "credOperation" : { "type" : "boolean" },
+                    "debOperation" : { "type" : "boolean" },
+                    "detailExist" : { "type" : "boolean" },
+                    "totalAmountCurr" : { "type" : "string" },
+                    "transType" : { "type" : "string" },
+                    "srcId" : { "type" : "integer" },
+                    "receiver" : { "type" : "string" }
+                  },
+                  "required" : [ "operDate", "srcType", "operType", "docStatus", "debitOrCredit", "acc", "descr", "amount", "amountCurr", "amountComm", "totalAmount", "credOperation", "debOperation", "detailExist", "totalAmountCurr", "transType" ],
+                  "additionalProperties" : false
+                }
+              },
+              "totalAmount" : { "type" : "number" },
+              "credOperation" : { "type" : "boolean" },
+              "debOperation" : { "type" : "boolean" },
+              "detailExist" : { "type" : "boolean" },
+              "totalAmountCurr" : { "type" : "string" },
+              "isRefund" : { "type" : "boolean" },
+              "transType" : { "type" : "string" },
+              "recallAvailable" : { "type" : "boolean" },
+              "bankId" : { "type" : "string" },
+              "bankName" : { "type" : "string" },
+              "imageUrl" : { "type" : "string" },
+              "transDetails" : { "type" : "string" },
+              "cardNum" : { "type" : "string" },
+              "cardNumEnd" : { "type" : "string" },
+              "sender" : { "type" : "string" },
+              "cardCred" : { "type" : "string" },
+              "cardCredEnd" : { "type" : "string" },
+              "debCardOwnRAvnOther" : { "type" : "boolean" },
+              "debCardOwnRAvnMy" : { "type" : "boolean" },
+              "debCardOwnROther" : { "type" : "boolean" },
+              "debCardOwnRAvnMyAcc" : { "type" : "boolean" },
+              "credCardOwnRAvnMy" : { "type" : "boolean" },
+              "credCardOwnRAvnOther" : { "type" : "boolean" },
+              "credCardOwnROther" : { "type" : "boolean" },
+              "credCardOwnRAvnMyAcc" : { "type" : "boolean" },
+              "amountCred" : { "type" : "number" },
+              "amountCredCurr" : { "type" : "string" },
+              "curs" : { "type" : "number" },
+              "lowerCurr" : { "type" : "string" },
+              "upperCurr" : { "type" : "string" }
+            },
+            "required" : [ "operDate", "srcType", "operType", "docStatus", "debitOrCredit", "acc", "descr", "amount", "amountCurr", "amountComm", "details", "totalAmount", "credOperation", "debOperation", "detailExist", "totalAmountCurr", "transType" ],
+            "additionalProperties" : false
+          }
+        },
+        "docTypes" : {
+          "type" : "array",
+          "items" : { "type" : "string" }
+        },
+        "acc" : { "type" : "string" },
+        "dateFrom" : { "type" : "string" },
+        "dateTo" : { "type" : "string" }
+      },
+      "required" : [ "history", "docTypes", "dateFrom", "dateTo" ],
+      "additionalProperties" : false
+    },
+    {
+      "type" : "object",
+      "properties" : {
+        "history" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "operDate" : { "type" : "string" },
+              "srcType" : { "type" : "string" },
+              "srcId" : { "type" : "integer" },
+              "operType" : { "type" : "string" },
+              "docStatus" : { "type" : "string" },
+              "debitOrCredit" : { "type" : "string" },
+              "acc" : { "type" : "string" },
+              "accCred" : { "type" : "string" },
+              "receiver" : { "type" : "string" },
+              "descr" : { "type" : "string" },
+              "amount" : { "type" : "number" },
+              "amountCurr" : { "type" : "string" },
+              "amountComm" : { "type" : "number" },
+              "details" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "object",
+                  "properties" : {
+                    "operDate" : { "type" : "string" },
+                    "srcType" : { "type" : "string" },
+                    "operType" : { "type" : "string" },
+                    "docStatus" : { "type" : "string" },
+                    "debitOrCredit" : { "type" : "string" },
+                    "acc" : { "type" : "string" },
+                    "descr" : { "type" : "string" },
+                    "amount" : { "type" : "number" },
+                    "amountCurr" : { "type" : "string" },
+                    "amountComm" : { "type" : "number" },
+                    "totalAmount" : { "type" : "number" },
+                    "credOperation" : { "type" : "boolean" },
+                    "debOperation" : { "type" : "boolean" },
+                    "detailExist" : { "type" : "boolean" },
+                    "totalAmountCurr" : { "type" : "string" },
+                    "transType" : { "type" : "string" },
+                    "srcId" : { "type" : "integer" },
+                    "receiver" : { "type" : "string" }
+                  },
+                  "required" : [ "operDate", "srcType", "operType", "docStatus", "debitOrCredit", "acc", "descr", "amount", "amountCurr", "amountComm", "totalAmount", "credOperation", "debOperation", "detailExist", "totalAmountCurr", "transType" ],
+                  "additionalProperties" : false
+                }
+              },
+              "totalAmount" : { "type" : "number" },
+              "credOperation" : { "type" : "boolean" },
+              "debOperation" : { "type" : "boolean" },
+              "detailExist" : { "type" : "boolean" },
+              "totalAmountCurr" : { "type" : "string" },
+              "isRefund" : { "type" : "boolean" },
+              "transType" : { "type" : "string" },
+              "recallAvailable" : { "type" : "boolean" },
+              "bankId" : { "type" : "string" },
+              "bankName" : { "type" : "string" },
+              "imageUrl" : { "type" : "string" },
+              "transDetails" : { "type" : "string" },
+              "cardNum" : { "type" : "string" },
+              "cardNumEnd" : { "type" : "string" },
+              "sender" : { "type" : "string" },
+              "cardCred" : { "type" : "string" },
+              "cardCredEnd" : { "type" : "string" },
+              "debCardOwnRAvnOther" : { "type" : "boolean" },
+              "debCardOwnRAvnMy" : { "type" : "boolean" },
+              "debCardOwnROther" : { "type" : "boolean" },
+              "debCardOwnRAvnMyAcc" : { "type" : "boolean" },
+              "credCardOwnRAvnMy" : { "type" : "boolean" },
+              "credCardOwnRAvnOther" : { "type" : "boolean" },
+              "credCardOwnROther" : { "type" : "boolean" },
+              "credCardOwnRAvnMyAcc" : { "type" : "boolean" },
+              "amountCred" : { "type" : "number" },
+              "amountCredCurr" : { "type" : "string" },
+              "curs" : { "type" : "number" },
+              "lowerCurr" : { "type" : "string" },
+              "upperCurr" : { "type" : "string" }
+            },
+            "required" : [ "operDate", "srcType", "operType", "docStatus", "debitOrCredit", "acc", "descr", "amount", "amountCurr", "amountComm", "details", "totalAmount", "credOperation", "debOperation", "detailExist", "totalAmountCurr", "transType" ],
+            "additionalProperties" : false
+          }
+        },
+        "docTypes" : {
+          "type" : "array",
+          "items" : { "type" : "string" }
+        },
+        "acc" : { "type" : "string" },
+        "limit" : { "type" : "integer" },
+        "offset" : { "type" : "integer" },
+        "hasMoreByDate" : { "type" : "boolean" },
+        "earliestLoadedDate" : { "type" : "string" }
+      },
+      "required" : [ "history", "docTypes", "limit", "offset", "hasMoreByDate" ],
+      "additionalProperties" : false
+    }
+  ]
+}

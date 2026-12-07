@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${runsPage == true ? 'Прогоны · ibMobile' : 'Выбор тестов · ibMobile'}"></title>
+  <link rel="stylesheet" th:href="@{/catalog.css}">
+  <script th:unless="${runsPage}" th:src="@{/catalog.js}" defer></script>
+</head>
+<body>
+<header><nav aria-label="Основная навигация">
+  <a th:href="@{/}" th:attr="aria-current=${runsPage == true ? null : 'page'}">Главная</a>
+  <a th:href="@{/runs}" th:attr="aria-current=${runsPage == true ? 'page' : null}">Прогоны</a>
+  <strong>ibMobileAT</strong>
+</nav></header>
+<main>
+  <h1 th:text="${runsPage == true ? 'Прогоны' : 'Выбор тестов'}"></h1>
+  <p th:if="${runsPage}">Прогонов пока нет.</p>
+  <form th:unless="${runsPage}" th:action="@{/runs}" method="post">
+    <section aria-label="Каталог тестов">
+      <input id="search" type="search" aria-label="Поиск по имени или классу" placeholder="Поиск по имени или классу">
+      <div class="filters">
+        <label>Эпик<select id="epic"><option value="">Все эпики</option><option th:each="item : ${groups.keySet()}" th:text="${item}"></option></select></label>
+        <label>Фича<select id="feature"><option value="">Все фичи</option><option th:each="item : ${features}" th:text="${item}"></option></select></label>
+        <label>Контур<select id="env"><option value="">Все контуры</option><option>dev</option><option>preprod</option><option>prod</option></select></label>
+      </div>
+      <div class="actions">
+        <button type="button" name="selectVisible">Выбрать видимые</button>
+        <label><input type="checkbox" name="preprod"> Разрешить preprod</label>
+        <label><input type="checkbox" name="prod"> Разрешить prod</label>
+      </div>
+      <p id="empty">По этим фильтрам тестов нет.</p>
+      <article th:each="epic : ${groups}" th:attr="data-epic=${epic.key}">
+        <h2 th:text="${epic.key}"></h2>
+        <div th:each="feature : ${epic.value}" th:attr="data-feature=${feature.key}">
+          <h3 th:text="${feature.key}"></h3>
+          <label class="row" th:each="row : ${feature.value}" th:attr="data-env=${row.env()},data-class=${row.className}">
+            <input type="checkbox" name="methods" th:value="${row.id}" th:disabled="${row.env() != 'dev'}">
+            <span><b th:text="${row.name}"></b><small th:text="|${row.className}#${row.method}|"></small></span>
+            <code th:text="${row.env()}"></code>
+          </label>
+        </div>
+      </article>
+    </section>
+    <aside><h2>Новый прогон</h2>
+      <label>Название прогона<input name="name" type="text"></label>
+      <output aria-live="polite">Выбрано 0 · dev 0 · preprod 0 · prod 0</output>
+      <button type="submit" disabled title="Запуск появится на следующем этапе">Запустить</button>
+    </aside>
+  </form>
+</main>
+</body>
+</html>

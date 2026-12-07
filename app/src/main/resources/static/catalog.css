@@ -1,0 +1,33 @@
+:root { --green: #042E22; --orange: #FF7A1F; font: 16px/1.45 Inter, "Segoe UI", sans-serif; color: var(--green); background: #f5f7f5; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: var(--green); color: white; }
+nav, main { max-width: 1200px; margin: auto; padding: 0 clamp(16px, 4vw, 48px); }
+nav, .actions, .row { display: flex; align-items: center; gap: 16px; }
+nav strong { margin-left: auto; font-size: 21px; }
+nav a { padding: 18px 0 15px; color: inherit; text-decoration: none; border-bottom: 3px solid transparent; }
+nav a[aria-current] { border-color: var(--orange); }
+h1 { margin: 32px 0 20px; font-size: clamp(26px, 4vw, 36px); }
+h2 { margin: 0 0 12px; font-size: 21px; }
+h3 { margin: 16px 0 4px; font-size: 16px; }
+form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 29%); gap: 20px; align-items: start; padding-bottom: 40px; }
+section, aside { background: white; border: 1px solid #d5ded8; border-radius: 12px; padding: clamp(16px, 2vw, 26px); }
+aside { position: sticky; top: 16px; border-top: 4px solid var(--orange); }
+.filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.actions, .filters, aside label, .row { font-size: 14px; }
+select, input:not([type=checkbox]), button { font: inherit; color: inherit; padding: 9px 10px; border-radius: 6px; border: 1px solid #acbdb4; }
+select, input:not([type=checkbox]) { width: 100%; background: white; }
+input[type=checkbox] { accent-color: var(--green); }
+.actions { flex-wrap: wrap; gap: 10px; }
+aside button { width: 100%; background: var(--orange); border-color: transparent; font-weight: 600; }
+button:disabled { cursor: default; opacity: .6; }
+output { display: block; margin: 16px 0; font-size: 14px; }
+article { border-top: 1px solid #d5ded8; margin-top: 22px; padding-top: 18px; }
+.row { gap: 10px; padding: 9px 4px; border-bottom: 1px solid #eff2ef; cursor: pointer; }
+.row span { min-width: 0; overflow-wrap: anywhere; }
+.row small { display: block; color: #50665a; }
+.row code { margin-left: auto; font-size: 12px; }
+.row:hover, .row:has(:checked) { background: #eff5f0; }
+[hidden], [data-epic]:not(:has(.row:not([hidden]))), [data-feature]:not(:has(.row:not([hidden]))), section:has(.row:not([hidden])) #empty { display: none; }
+@media (max-width: 760px) { form { grid-template-columns: 1fr; } aside { position: static; } }
+@media (max-width: 480px) { .filters { grid-template-columns: 1fr; } }

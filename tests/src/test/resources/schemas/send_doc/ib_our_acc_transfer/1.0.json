@@ -1,0 +1,64 @@
+{
+  "$schema" : "http://json-schema.org/draft-04/schema#",
+  "type" : "object",
+  "properties" : {
+    "responseCode" : { "type" : "integer", "enum" : [ 1 ] },
+    "secureCheck" : {
+      "type" : "object",
+      "properties" : {
+        "errorExist" : { "type" : "boolean", "enum" : [ false ] }
+      },
+      "required" : [ "errorExist" ],
+      "additionalProperties" : false
+    },
+    "doc" : {
+      "type" : "object",
+      "properties" : {
+        "docId" : { "type" : "integer" },
+        "docDatBnk" : { "type" : "string" },
+        "commDeb" : { "type" : "number" },
+        "accDeb" : { "type" : "string" },
+        "accCred" : { "type" : "string" },
+        "amountDeb" : { "type" : "number" },
+        "curr" : { "type" : "string" },
+        "amount" : { "type" : "number" },
+        "totalAmount" : { "type" : "number" },
+        "totalAmountDeb" : { "type" : "number" },
+        "totalAmountCurr" : { "type" : "string" },
+        "commDebExist" : { "type" : "boolean" },
+        "srcId" : { "type" : "integer" },
+        "srcType" : { "type" : "string" },
+        "docTypeDesc" : { "type" : "string" },
+        "docStatusDesc" : { "type" : "string" },
+        "ibDocStatusDesc" : { "type" : "string" },
+        "docType" : { "type" : "string", "enum" : [ "ib_our_acc_transfer" ] },
+        "docStatus" : { "type" : "string" },
+        "availableForPrinting" : { "type" : "string" }
+      },
+      "required" : [ "docId", "docDatBnk", "accDeb", "accCred", "amountDeb", "curr", "amount", "totalAmount", "totalAmountDeb", "totalAmountCurr", "commDebExist", "srcId", "srcType", "docTypeDesc", "docStatusDesc", "ibDocStatusDesc", "docType", "docStatus", "availableForPrinting" ],
+      "additionalProperties" : false
+    },
+    "checkResult" : {
+      "type" : "array",
+      "items" : {
+        "type" : "object",
+        "properties" : {
+          "priority" : { "type" : "integer" },
+          "badItem" : { "type" : "string" },
+          "type" : { "type" : "string" },
+          "error" : { "type" : "boolean" },
+          "warning" : { "type" : "boolean" },
+          "info" : { "type" : "boolean" },
+          "errorMessage" : { "type" : "string" }
+        },
+        "required" : [ "priority", "type", "error", "warning", "info", "errorMessage" ],
+        "additionalProperties" : false
+      }
+    },
+    "checkSuccess" : { "type" : "boolean", "enum" : [ true ] },
+    "resultCode" : { "type" : "string", "enum" : [ "SUCCESS" ] },
+    "resultMessage" : { "type" : "string" }
+  },
+  "required" : [ "responseCode", "secureCheck", "doc", "checkResult", "checkSuccess", "resultCode", "resultMessage" ],
+  "additionalProperties" : false
+}

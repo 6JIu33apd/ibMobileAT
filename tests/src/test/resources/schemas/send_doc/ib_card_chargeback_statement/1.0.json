@@ -1,0 +1,100 @@
+{
+  "$schema" : "http://json-schema.org/draft-04/schema#",
+  "type" : "object",
+  "properties" : {
+    "responseCode" : { "type" : "integer", "enum" : [ 1 ] },
+    "secureCheck" : {
+      "type" : "object",
+      "properties" : {
+        "errorExist" : { "type" : "boolean", "enum" : [ false ] }
+      },
+      "required" : [ "errorExist" ],
+      "additionalProperties" : false
+    },
+    "doc" : {
+      "type" : "object",
+      "properties" : {
+        "docId" : { "type" : "integer" },
+        "docDatBnk" : { "type" : "string" },
+        "docDate" : { "type" : "string" },
+        "fullName" : { "type" : "string" },
+        "cardId" : { "type" : "integer" },
+        "description" : { "type" : "string" },
+        "reasonType" : { "type" : "integer" },
+        "opersList" : {
+          "type" : "array",
+          "items" : { "type" : "integer" }
+        },
+        "srcId" : { "type" : "integer" },
+        "docTypeDesc" : { "type" : "string" },
+        "docStatusDesc" : { "type" : "string" },
+        "ibDocStatusDesc" : { "type" : "string" },
+        "opersDetails" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "operId" : { "type" : "integer" }
+            },
+            "required" : [ "operId" ],
+            "additionalProperties" : false
+          }
+        },
+        "reasonDetail" : {
+          "type" : "object",
+          "properties" : {
+            "reasonType" : { "type" : "integer" },
+            "reasonName" : { "type" : "string" },
+            "listOfAttaches" : {
+              "type" : "array",
+              "items" : { "type" : "string" }
+            }
+          },
+          "required" : [ "reasonType", "reasonName", "listOfAttaches" ],
+          "additionalProperties" : false
+        },
+        "attachmentsList" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "attachId" : { "type" : "integer" },
+              "filename" : { "type" : "string" },
+              "filesize" : { "type" : "integer" },
+              "md5" : { "type" : "string" }
+            },
+            "required" : [ "attachId", "filename", "filesize", "md5" ],
+            "additionalProperties" : false
+          }
+        },
+        "docType" : { "type" : "string", "enum" : [ "ib_card_chargeback_statement" ] },
+        "docStatus" : { "type" : "string" },
+        "availableForPrinting" : { "type" : "string" }
+      },
+      "required" : [ "docId", "docDatBnk", "docDate", "fullName", "cardId", "description", "reasonType", "opersList", "srcId", "docTypeDesc", "docStatusDesc", "ibDocStatusDesc", "opersDetails", "reasonDetail", "attachmentsList", "docType", "docStatus", "availableForPrinting" ],
+      "additionalProperties" : false
+    },
+    "checkResult" : {
+      "type" : "array",
+      "items" : {
+        "type" : "object",
+        "properties" : {
+          "priority" : { "type" : "integer" },
+          "badItem" : { "type" : "string" },
+          "type" : { "type" : "string" },
+          "error" : { "type" : "boolean" },
+          "warning" : { "type" : "boolean" },
+          "info" : { "type" : "boolean" },
+          "errorMessage" : { "type" : "string" }
+        },
+        "required" : [ "priority", "type", "error", "warning", "info", "errorMessage" ],
+        "additionalProperties" : false
+      }
+    },
+    "checkSuccess" : { "type" : "boolean", "enum" : [ true ] },
+    "resultCode" : { "type" : "string", "enum" : [ "SUCCESS" ] },
+    "resultMessage" : { "type" : "string" }
+  },
+  "required" : [ "responseCode", "secureCheck", "doc", "checkResult", "checkSuccess", "resultCode", "resultMessage" ],
+  "additionalProperties" : false
+}

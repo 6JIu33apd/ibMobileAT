@@ -1,0 +1,17 @@
+{
+  "docNum": 12,
+  "SCliInn":"644925094203",
+  "accDeb": "40817810900002946310",
+  "amountDeb": 2.0,
+  "RCliName": "Охота Нафилина",
+  "RCliInn": "7710140679",
+  "RBankName": "АО \"ТБанк\" г Москва",
+  "RBankBic": "044525974",
+  "accCred": "40817810800005857200",
+  "docDesc": "Перевод собственных средств",
+  "ndPaytype": "0",
+  "incomeCode": "",
+  "incomeCodeDescription": "",
+  "lateCommEnabled": "false",
+  "attachmentsList": []
+}

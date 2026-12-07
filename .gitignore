@@ -1,0 +1,7 @@
+target/
+.allure/
+.idea/
+.ai/
+.schema-samples/
+/allure-results/
+IMPLEMENTATION_PLAN.md

@@ -1,0 +1,115 @@
+{
+  "$schema" : "http://json-schema.org/draft-04/schema#",
+  "type" : "object",
+  "properties" : {
+    "accounts" : {
+      "type" : "array",
+      "items" : {
+        "type" : "object",
+        "properties" : {
+          "account" : {
+            "type" : "object",
+            "properties" : {
+              "classified" : { "type" : "integer" },
+              "code" : { "type" : "string" },
+              "type" : { "type" : "integer" },
+              "currency" : { "type" : "string" },
+              "openDate" : { "type" : "string" },
+              "typeForDeposit" : { "type" : "integer" },
+              "accountLabel" : { "type" : "string" },
+              "balanceHidden" : { "type" : "boolean" },
+              "isCredit" : { "type" : "boolean" },
+              "archivedCardsCount" : { "type" : "integer" },
+              "pinChangeNeededCount" : { "type" : "integer" },
+              "hasFeeDebtForSomeCard" : { "type" : "boolean" },
+              "credit" : { "type" : "boolean" },
+              "currOthAcc" : { "type" : "boolean" },
+              "currIntAcc" : { "type" : "boolean" },
+              "autoCreditAcc" : { "type" : "boolean" },
+              "softCurrencyAcc" : { "type" : "boolean" },
+              "readOnlyAcc" : { "type" : "boolean" },
+              "mayBePreference" : { "type" : "boolean" },
+              "labelForDeposit" : { "type" : "string" },
+              "depAcc" : { "type" : "boolean" },
+              "suplAcc" : { "type" : "boolean" },
+              "idepAcc" : { "type" : "boolean" },
+              "pmaAcc" : { "type" : "boolean" },
+              "balance" : { "type" : "number" },
+              "otb" : { "type" : "number" },
+              "multivalCardAcc" : { "type" : "boolean" },
+              "cardAcc" : { "type" : "boolean" },
+              "currAcc" : { "type" : "boolean" },
+              "typeForFront" : { "type" : "integer" },
+              "accIsUr" : { "type" : "boolean" },
+              "labelForFront" : { "type" : "string" }
+            },
+            "required" : [ "classified", "code", "type", "currency", "openDate", "typeForDeposit", "isCredit", "archivedCardsCount", "pinChangeNeededCount", "hasFeeDebtForSomeCard", "credit", "currOthAcc", "currIntAcc", "autoCreditAcc", "softCurrencyAcc", "readOnlyAcc", "mayBePreference", "labelForDeposit", "depAcc", "suplAcc", "idepAcc", "pmaAcc", "balance", "otb", "multivalCardAcc", "cardAcc", "currAcc", "typeForFront", "accIsUr", "labelForFront" ],
+            "additionalProperties" : false
+          },
+          "cards" : {
+            "type" : "array",
+            "items" : {
+              "type" : "object",
+              "properties" : {
+                "expired" : { "type" : "boolean" },
+                "validFrom" : { "type" : "string" },
+                "supplementary" : { "type" : "boolean" },
+                "statusCode" : { "type" : "integer" },
+                "cardTypeDesc" : { "type" : "string" },
+                "depName" : { "type" : "string" },
+                "cardLabel" : { "type" : "string" },
+                "photo" : { "type" : "string" },
+                "paySystem" : { "type" : "string" },
+                "availableActions" : {
+                  "type" : "array",
+                  "items" : {
+                    "type" : "object",
+                    "properties" : {
+                      "action" : { "type" : "string" },
+                      "result" : { "type" : "string" }
+                    },
+                    "required" : [ "action", "result" ],
+                    "additionalProperties" : false
+                  }
+                },
+                "active" : { "type" : "boolean" },
+                "archive" : { "type" : "boolean" },
+                "express" : { "type" : "boolean" },
+                "virtual" : { "type" : "boolean" },
+                "schoolFood" : { "type" : "boolean" },
+                "accountCode" : { "type" : "string" },
+                "ignorable" : { "type" : "boolean" },
+                "electron" : { "type" : "boolean" },
+                "maestro" : { "type" : "boolean" },
+                "embossedName" : { "type" : "string" },
+                "validThruMonth" : { "type" : "string" },
+                "validThruYear" : { "type" : "string" },
+                "masterCard" : { "type" : "boolean" },
+                "pinChangeNeeded" : { "type" : "boolean" },
+                "pinChangePossible" : { "type" : "boolean" },
+                "pinChangeInProgress" : { "type" : "boolean" },
+                "visible" : { "type" : "boolean" },
+                "visa" : { "type" : "boolean" },
+                "mir" : { "type" : "boolean" },
+                "id" : { "type" : "integer" },
+                "number" : { "type" : "string" },
+                "dateOfExpire" : { "type" : "string" },
+                "type_old" : { "type" : "string" },
+                "statusDesc" : { "type" : "string" },
+                "type" : { "type" : "string" },
+                "airBonus" : { "type" : "boolean" },
+                "typeId" : { "type" : "integer" }
+              },
+              "required" : [ "expired", "validFrom", "supplementary", "statusCode", "cardTypeDesc", "depName", "photo", "paySystem", "availableActions", "active", "archive", "express", "virtual", "schoolFood", "accountCode", "ignorable", "electron", "maestro", "embossedName", "validThruMonth", "validThruYear", "masterCard", "pinChangeNeeded", "pinChangePossible", "pinChangeInProgress", "visible", "visa", "mir", "id", "number", "dateOfExpire", "type_old", "statusDesc", "type", "airBonus" ],
+              "additionalProperties" : false
+            }
+          }
+        },
+        "required" : [ "account" ],
+        "additionalProperties" : false
+      }
+    }
+  },
+  "required" : [ "accounts" ],
+  "additionalProperties" : false
+}

@@ -20,6 +20,7 @@
         <rest-assured.version>6.3.0</rest-assured.version>
         <excludedGroups>preprod,prod</excludedGroups>
         <dev.parallel>false</dev.parallel>
+        <maven.compiler.parameters>true</maven.compiler.parameters>
     </properties>
 
     <profiles>

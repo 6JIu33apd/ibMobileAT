@@ -40,10 +40,8 @@ public class Runs {
         }
 
         public boolean canGenerate() {
-            Path dir = ROOT.resolve(id);
-            return status == Status.COMPLETED
-                    && Files.notExists(dir.resolve("allure"))
-                    && Files.isDirectory(dir.resolve("allure-results"));
+            return status == Status.COMPLETED && !published()
+                    && Files.isDirectory(ROOT.resolve(id).resolve("allure-results"));
         }
     }
 
@@ -112,7 +110,6 @@ public class Runs {
             deleteRecursively(temp);
             new ReportGenerator(ConfigurationBuilder.bundled().build()).generate(temp, results);
             Files.move(temp, dir.resolve("allure"), ATOMIC_MOVE);
-            deleteRecursively(results);
             return true;
         }
     }

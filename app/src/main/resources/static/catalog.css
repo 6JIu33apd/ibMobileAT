@@ -10,7 +10,7 @@ nav a[aria-current] { border-color: var(--orange); }
 h1 { margin: 32px 0 20px; font-size: clamp(26px, 4vw, 36px); }
 h2 { margin: 0 0 12px; font-size: 21px; }
 h3 { margin: 16px 0 4px; font-size: 16px; }
-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 29%); gap: 20px; align-items: start; padding-bottom: 40px; }
+main > form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 29%); gap: 20px; align-items: start; padding-bottom: 40px; }
 section, aside { background: white; border: 1px solid #d5ded8; border-radius: 12px; padding: clamp(16px, 2vw, 26px); }
 aside { position: sticky; top: 16px; border-top: 4px solid var(--orange); }
 .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
@@ -29,5 +29,5 @@ article { border-top: 1px solid #d5ded8; margin-top: 22px; padding-top: 18px; }
 .row code { margin-left: auto; font-size: 12px; }
 .row:hover, .row:has(:checked) { background: #eff5f0; }
 [hidden], [data-epic]:not(:has(.row:not([hidden]))), [data-feature]:not(:has(.row:not([hidden]))), section:has(.row:not([hidden])) #empty { display: none; }
-@media (max-width: 760px) { form { grid-template-columns: 1fr; } aside { position: static; } }
+@media (max-width: 760px) { main > form { grid-template-columns: 1fr; } aside { position: static; } }
 @media (max-width: 480px) { .filters { grid-template-columns: 1fr; } }

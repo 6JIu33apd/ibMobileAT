@@ -16,19 +16,18 @@
 </nav></header>
 <main>
   <h1 th:text="${heading}"></h1>
-
   <section th:if="${runsPage}">
     <p th:if="${runs.isEmpty()}">Прогонов пока нет.</p>
     <article th:each="run : ${runs}">
       <h2 th:text="${run.name()}"></h2>
       <p th:text="|${run.date()} · ${run.status()}|"></p>
-      <div class="actions">
-        <button type="button" disabled>Генерировать</button>
-        <button type="button" disabled>Показать</button>
-      </div>
+      <form class="actions" method="post" th:action="@{/runs/{id}/generate(id=${run.id()})}">
+        <button type="submit" th:disabled="${!run.canGenerate()}">Генерировать</button>
+        <button type="submit" formmethod="get" th:formaction="@{/runs/{id}/allure/(id=${run.id()})}"
+                th:disabled="${!run.published()}">Показать</button>
+      </form>
     </article>
   </section>
-
   <form th:unless="${runsPage}" th:action="@{/runs}" method="post">
     <section>
       <input id="search" type="search" aria-label="Поиск по имени или классу" placeholder="Поиск по имени или классу">

@@ -78,13 +78,19 @@ public class Catalog {
         var ids = Set.copyOf(form.getOrDefault("methods", List.of()));
         var rows = groups.values().stream().flatMap(group -> group.values().stream())
                 .flatMap(Collection::stream).filter(row -> ids.contains(row.id())).toList();
-
         if (rows.isEmpty() || rows.size() != ids.size())
             throw new ResponseStatusException(BAD_REQUEST);
         if (rows.stream().anyMatch(row -> !row.env().equals("dev")
                 && !"on".equals(form.getFirst(row.env()))))
             throw new ResponseStatusException(FORBIDDEN);
         if (!runs.start(form.getFirst("name"), rows))
+            throw new ResponseStatusException(CONFLICT);
+        return "redirect:/runs";
+    }
+
+    @PostMapping("/runs/{id}/generate")
+    String generate(@PathVariable UUID id) throws IOException {
+        if (!runs.generate(id.toString()))
             throw new ResponseStatusException(CONFLICT);
         return "redirect:/runs";
     }

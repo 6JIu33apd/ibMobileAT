@@ -15,12 +15,14 @@ import java.util.concurrent.*;
 
 import static java.nio.file.StandardCopyOption.*;
 import static org.junit.platform.engine.discovery.DiscoverySelectors.selectUniqueId;
+import static org.springframework.util.FileSystemUtils.deleteRecursively;
 
 @Component
 public class Runs {
     private static final Path ROOT = Path.of(System.getProperty("user.home"), ".ibmobile", "runs");
     private static final ObjectMapper JSON = new ObjectMapper();
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final Object reportLock = new Object();
     private String activeId;
 
     public enum Status {
@@ -31,6 +33,17 @@ public class Runs {
         public String date() {
             return Instant.ofEpochMilli(startedAt).atZone(ZoneId.systemDefault())
                     .format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"));
+        }
+
+        public boolean published() {
+            return Files.isDirectory(ROOT.resolve(id).resolve("allure"));
+        }
+
+        public boolean canGenerate() {
+            Path dir = ROOT.resolve(id);
+            return status == Status.COMPLETED
+                    && Files.notExists(dir.resolve("allure"))
+                    && Files.isDirectory(dir.resolve("allure-results"));
         }
     }
 
@@ -74,13 +87,33 @@ public class Runs {
         }
     }
 
-    private synchronized void finish(Run run, Status status) {
+    private void finish(Run run, Status status) {
         try {
             save(new Run(run.id(), run.name(), run.startedAt(), System.currentTimeMillis(), status));
+            if (status == Status.COMPLETED) generate(run.id());
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         } finally {
-            activeId = null;
+            synchronized (this) {
+                activeId = null;
+            }
+        }
+    }
+
+    boolean generate(String id) throws IOException {
+        synchronized (reportLock) {
+            Path dir = ROOT.resolve(id);
+            Path metadata = dir.resolve("run.json");
+            if (!Files.isRegularFile(metadata) || !JSON.readValue(metadata.toFile(), Run.class).canGenerate())
+                return false;
+
+            Path temp = dir.resolve("allure.tmp");
+            Path results = dir.resolve("allure-results");
+            deleteRecursively(temp);
+            new ReportGenerator(ConfigurationBuilder.bundled().build()).generate(temp, results);
+            Files.move(temp, dir.resolve("allure"), ATOMIC_MOVE);
+            deleteRecursively(results);
+            return true;
         }
     }
 

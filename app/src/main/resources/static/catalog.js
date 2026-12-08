@@ -17,15 +17,15 @@ function refresh(event) {
     for (const row of rows) {
         const box = row.control;
         const target = row.dataset.env;
-        row.hidden = !`${row.textContent} ${row.dataset.class}`.toLowerCase().includes(query)
+        row.hidden = !row.textContent.toLowerCase().includes(query)
             || filters.some(({id, value}) => value && row.closest(`[data-${id}]`).dataset[id] !== value);
         box.disabled = target !== 'dev' && !form.elements[target].checked;
         box.checked = !box.disabled && (box.checked || (select && !row.hidden));
         if (box.checked) counts[target]++;
     }
-    form.querySelector('output').textContent = `Выбрано ${counts.dev + counts.preprod + counts.prod} · dev ${counts.dev} · preprod ${counts.preprod} · prod ${counts.prod}`;
-    form.querySelector('button[type=submit]').disabled =
-        !form.elements.name.value.trim() || !Object.values(counts).some(Boolean);
+    const total = counts.dev + counts.preprod + counts.prod;
+    form.querySelector('output').textContent = `Выбрано ${total} · dev ${counts.dev} · preprod ${counts.preprod} · prod ${counts.prod}`;
+    form.querySelector('button[type=submit]').disabled = !total || !form.elements.namedItem('name').value.trim();
 }
 
 form.addEventListener('input', refresh);

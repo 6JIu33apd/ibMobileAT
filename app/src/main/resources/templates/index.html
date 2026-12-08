@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title th:text="|${heading} · ibMobile|"></title>
   <link rel="stylesheet" th:href="@{/catalog.css}">
-  <script th:unless="${runsPage}" th:src="@{/catalog.js(v=2)}" defer></script>
+  <script th:unless="${runsPage}" th:src="@{/catalog.js}" defer></script>
 </head>
 <body>
 <header><nav>
@@ -44,7 +44,7 @@
         <h2 th:text="${epic.key}"></h2>
         <div th:each="feature : ${epic.value}" th:attr="data-feature=${feature.key}">
           <h3 th:text="${feature.key}"></h3>
-          <label class="row" th:each="row : ${feature.value}" th:attr="data-env=${row.env()},data-class=${row.className}">
+          <label class="row" th:each="row : ${feature.value}" th:attr="data-env=${row.env()}">
             <input type="checkbox" name="methods" th:value="${row.id()}" th:disabled="${row.env() != 'dev'}">
             <span><b th:text="${row.name()}"></b><small th:text="|${row.className()}#${row.method()}|"></small></span>
             <code th:text="${row.env()}"></code>

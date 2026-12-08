@@ -33,9 +33,8 @@ public class Catalog {
 
     Catalog(Runs runs) {
         this.runs = runs;
-        var request = LauncherDiscoveryRequestBuilder.request()
-                .selectors(selectPackage("ru.avangard.ibmobileat.tests")).build();
-        var plan = LauncherFactory.create().discover(request);
+        var plan = LauncherFactory.create().discover(LauncherDiscoveryRequestBuilder.request()
+                .selectors(selectPackage("ru.avangard.ibmobileat.tests")).build());
         groups = plan.getRoots().stream().flatMap(root -> plan.getDescendants(root).stream())
                 .filter(test -> test.getSource().orElse(null) instanceof MethodSource)
                 .map(Catalog::row)

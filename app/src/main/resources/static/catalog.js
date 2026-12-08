@@ -24,6 +24,8 @@ function refresh(event) {
         if (box.checked) counts[target]++;
     }
     form.querySelector('output').textContent = `Выбрано ${counts.dev + counts.preprod + counts.prod} · dev ${counts.dev} · preprod ${counts.preprod} · prod ${counts.prod}`;
+    form.querySelector('button[type=submit]').disabled =
+        !form.elements.name.value.trim() || !Object.values(counts).some(Boolean);
 }
 
 form.addEventListener('input', refresh);

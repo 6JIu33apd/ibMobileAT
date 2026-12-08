@@ -34,15 +34,6 @@ public class Runs {
             return Instant.ofEpochMilli(startedAt).atZone(ZoneId.systemDefault())
                     .format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"));
         }
-
-        public boolean published() {
-            return Files.isDirectory(ROOT.resolve(id).resolve("allure"));
-        }
-
-        public boolean canGenerate() {
-            return status == Status.COMPLETED && !published()
-                    && Files.isDirectory(ROOT.resolve(id).resolve("allure-results"));
-        }
     }
 
     synchronized boolean start(String name, List<Catalog.Row> rows) throws IOException {
@@ -88,7 +79,7 @@ public class Runs {
     private void finish(Run run, Status status) {
         try {
             save(new Run(run.id(), run.name(), run.startedAt(), System.currentTimeMillis(), status));
-            if (status == Status.COMPLETED) generate(run.id());
+            if (status == Status.COMPLETED) ensureReport(run.id());
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         } finally {
@@ -98,18 +89,21 @@ public class Runs {
         }
     }
 
-    boolean generate(String id) throws IOException {
+    boolean ensureReport(String id) throws IOException {
         synchronized (reportLock) {
             Path dir = ROOT.resolve(id);
+            Path report = dir.resolve("allure");
+            if (Files.isDirectory(report)) return true;
             Path metadata = dir.resolve("run.json");
-            if (!Files.isRegularFile(metadata) || !JSON.readValue(metadata.toFile(), Run.class).canGenerate())
+            Path results = dir.resolve("allure-results");
+            if (!Files.isRegularFile(metadata) || !Files.isDirectory(results)
+                    || JSON.readValue(metadata.toFile(), Run.class).status() != Status.COMPLETED)
                 return false;
 
             Path temp = dir.resolve("allure.tmp");
-            Path results = dir.resolve("allure-results");
             deleteRecursively(temp);
             new ReportGenerator(ConfigurationBuilder.bundled().build()).generate(temp, results);
-            Files.move(temp, dir.resolve("allure"), ATOMIC_MOVE);
+            Files.move(temp, report, ATOMIC_MOVE);
             return true;
         }
     }

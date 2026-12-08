@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title th:text="|${heading} · ibMobile|"></title>
   <link rel="stylesheet" th:href="@{/catalog.css}">
-  <script th:unless="${runsPage}" th:src="@{/catalog.js}" defer></script>
+  <script th:unless="${runsPage}" th:src="@{/catalog.js(v=2)}" defer></script>
 </head>
 <body>
 <header><nav>
@@ -19,13 +19,11 @@
   <section th:if="${runsPage}">
     <p th:if="${runs.isEmpty()}">Прогонов пока нет.</p>
     <article th:each="run : ${runs}">
-      <h2 th:text="${run.name()}"></h2>
-      <p th:text="|${run.date()} · ${run.status()}|"></p>
-      <form class="actions" method="post" th:action="@{/runs/{id}/generate(id=${run.id()})}">
-        <button type="submit" th:disabled="${!run.canGenerate()}">Генерировать</button>
-        <button type="submit" formmethod="get" th:formaction="@{/runs/{id}/allure/(id=${run.id()})}"
-                th:disabled="${!run.published()}">Показать</button>
+      <form class="actions" method="post" target="_blank" rel="noopener" th:action="@{/runs/{id}/report(id=${run.id()})}">
+        <h2 th:text="${run.name()}"></h2>
+        <button th:disabled="${run.status().name() != 'COMPLETED'}">Отчёт</button>
       </form>
+      <p th:text="|${run.date()} · ${run.status()}|"></p>
     </article>
   </section>
   <form th:unless="${runsPage}" th:action="@{/runs}" method="post">
@@ -56,9 +54,10 @@
     </section>
     <aside>
       <h2>Новый прогон</h2>
-      <label>Название прогона<input name="name" type="text"></label>
+      <label>Название прогона<input name="name" type="text" required></label>
       <output aria-live="polite">Выбрано 0 · dev 0 · preprod 0 · prod 0</output>
-      <button type="submit">Запустить</button>
+      <p th:if="${param.busy != null}" role="alert">Предыдущий прогон ещё выполняется.</p>
+      <button type="submit" disabled>Запустить</button>
     </aside>
   </form>
 </main>

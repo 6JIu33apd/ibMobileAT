@@ -13,12 +13,14 @@ h3 { margin: 16px 0 4px; font-size: 16px; }
 main > form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 29%); gap: 20px; align-items: start; padding-bottom: 40px; }
 section, aside { background: white; border: 1px solid #d5ded8; border-radius: 12px; padding: clamp(16px, 2vw, 26px); }
 aside { position: sticky; top: 16px; border-top: 4px solid var(--orange); }
+aside [role=alert] { color: var(--orange); font-size: 14px; font-weight: 600; }
 .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
 .actions, .filters, aside label, .row { font-size: 14px; }
 select, input:not([type=checkbox]), button { font: inherit; color: inherit; padding: 9px 10px; border-radius: 6px; border: 1px solid #acbdb4; }
 select, input:not([type=checkbox]) { width: 100%; background: white; }
 input[type=checkbox] { accent-color: var(--green); }
 .actions { flex-wrap: wrap; gap: 10px; }
+.actions h2 { margin: 0; flex: 1; overflow-wrap: anywhere; }
 aside button { width: 100%; background: var(--orange); border-color: transparent; font-weight: 600; }
 button:disabled { cursor: default; opacity: .6; }
 output { display: block; margin: 16px 0; font-size: 14px; }

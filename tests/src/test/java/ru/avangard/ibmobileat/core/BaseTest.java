@@ -25,8 +25,8 @@ public abstract class BaseTest {
         var tags = testInfo.getTags();
         if (tags.contains("prod") && tags.contains("preprod"))
             throw new IllegalStateException("Указано несколько контуров");
-        String env = tags.contains("prod") ? "prod" : tags.contains("preprod") ? "preprod" : null;
-        assumeTrue(env == null || env.equals(System.getProperty("env")), "Контур запрещен: " + env);
+        String env = tags.contains("prod") ? "prod" : tags.contains("preprod") ? "preprod" : "dev";
+        assumeTrue(env.equals(System.getProperty("env", "dev")), "Контур запрещен: " + env);
         Config.setEnv(env);
         Login login = method.getAnnotation(Login.class);
         if (!method.isAnnotationPresent(NoLogin.class))

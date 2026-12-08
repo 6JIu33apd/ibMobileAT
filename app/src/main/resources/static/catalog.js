@@ -3,14 +3,13 @@ const rows = form.querySelectorAll('.row');
 const {search, epic, feature, env, selectVisible} = form.elements;
 const filters = [env, epic, feature];
 
-function refresh(event) {
+function refresh(select = false) {
     const allowed = new Set([...form.querySelectorAll('[data-feature]')]
         .filter(group => !epic.value || group.closest('[data-epic]').dataset.epic === epic.value)
         .map(group => group.dataset.feature));
     for (const option of feature.options) option.hidden = option.disabled = !!option.value && !allowed.has(option.value);
     if (feature.selectedOptions[0]?.disabled) feature.value = '';
 
-    const select = event?.target === selectVisible;
     const counts = {dev: 0, preprod: 0, prod: 0};
     const query = search.value.trim().toLowerCase();
 
@@ -28,6 +27,6 @@ function refresh(event) {
     form.querySelector('button[type=submit]').disabled = !total || !form.elements.namedItem('name').value.trim();
 }
 
-form.addEventListener('input', refresh);
-selectVisible.addEventListener('click', refresh);
+form.addEventListener('input', () => refresh());
+selectVisible.addEventListener('click', () => refresh(true));
 refresh();

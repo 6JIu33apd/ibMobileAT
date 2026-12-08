@@ -73,12 +73,11 @@ public class Catalog {
     }
 
     @PostMapping("/runs")
-    String start(@RequestParam MultiValueMap<String, String> form) throws IOException {
-        var name = form.getFirst("name");
+    String start(@RequestParam String name, @RequestParam MultiValueMap<String, String> form) throws IOException {
         var ids = Set.copyOf(form.getOrDefault("methods", List.of()));
         var rows = groups.values().stream().flatMap(group -> group.values().stream())
                 .flatMap(Collection::stream).filter(row -> ids.contains(row.id())).toList();
-        if (name == null || name.isBlank() || rows.isEmpty() || rows.size() != ids.size())
+        if (name.isBlank() || rows.isEmpty() || rows.size() != ids.size())
             throw new ResponseStatusException(BAD_REQUEST);
         if (rows.stream().anyMatch(row -> !row.env().equals("dev")
                 && !"on".equals(form.getFirst(row.env()))))

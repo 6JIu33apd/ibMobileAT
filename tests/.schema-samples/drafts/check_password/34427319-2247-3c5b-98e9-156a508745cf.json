@@ -1,0 +1,23 @@
+{
+  "type" : "object",
+  "additionalProperties" : false,
+  "properties" : {
+    "checkSuccess" : {
+      "type" : "boolean"
+    },
+    "responseCode" : {
+      "type" : "integer"
+    },
+    "restCount" : {
+      "type" : "integer"
+    },
+    "resultCode" : {
+      "type" : "string"
+    },
+    "resultMessage" : {
+      "type" : "string"
+    }
+  },
+  "required" : [ "checkSuccess", "responseCode", "restCount", "resultCode", "resultMessage" ],
+  "$schema" : "http://json-schema.org/draft-04/schema#"
+}

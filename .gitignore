@@ -2,6 +2,6 @@ target/
 .allure/
 .idea/
 .ai/
-.schema-samples/
+tests/.schema-samples/
 /allure-results/
 IMPLEMENTATION_PLAN.md

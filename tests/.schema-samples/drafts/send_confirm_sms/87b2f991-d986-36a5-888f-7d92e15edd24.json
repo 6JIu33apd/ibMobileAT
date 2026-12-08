@@ -1,0 +1,17 @@
+{
+  "type" : "object",
+  "additionalProperties" : false,
+  "properties" : {
+    "dateSend" : {
+      "type" : "string"
+    },
+    "dateToSend" : {
+      "type" : "string"
+    },
+    "success" : {
+      "type" : "boolean"
+    }
+  },
+  "required" : [ "dateSend", "dateToSend", "success" ],
+  "$schema" : "http://json-schema.org/draft-04/schema#"
+}

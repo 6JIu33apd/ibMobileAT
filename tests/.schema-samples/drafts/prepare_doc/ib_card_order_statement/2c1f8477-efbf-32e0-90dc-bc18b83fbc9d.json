@@ -1,0 +1,181 @@
+{
+  "type" : "object",
+  "additionalProperties" : false,
+  "properties" : {
+    "authMethod" : {
+      "type" : "string"
+    },
+    "authMethods" : {
+      "type" : "array",
+      "items" : {
+        "type" : "string"
+      }
+    },
+    "checkResult" : {
+      "type" : "array"
+    },
+    "checkSuccess" : {
+      "type" : "boolean"
+    },
+    "doc" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "account" : {
+          "type" : "string"
+        },
+        "addressList" : {
+          "type" : "array"
+        },
+        "attContainer" : {
+          "type" : "object",
+          "additionalProperties" : false,
+          "properties" : {
+            "attachments" : {
+              "type" : "array"
+            },
+            "attachmentsExist" : {
+              "type" : "boolean"
+            }
+          },
+          "required" : [ "attachments", "attachmentsExist" ]
+        },
+        "attachmentsList" : {
+          "type" : "array"
+        },
+        "availableForPrinting" : {
+          "type" : "string"
+        },
+        "cardAccType" : {
+          "type" : "integer"
+        },
+        "cardTypeItemNum" : {
+          "type" : "integer"
+        },
+        "cardholderName" : {
+          "type" : "string"
+        },
+        "creditList" : {
+          "type" : "array"
+        },
+        "departmentToClf" : {
+          "type" : "integer"
+        },
+        "docDate" : {
+          "type" : "string"
+        },
+        "docType" : {
+          "type" : "string"
+        },
+        "docTypeDesc" : {
+          "type" : "string"
+        },
+        "enableNotifications" : {
+          "type" : "boolean"
+        },
+        "fee" : {
+          "type" : "number"
+        },
+        "feeCurr" : {
+          "type" : "string"
+        },
+        "fullName" : {
+          "type" : "string"
+        },
+        "mobileNumber" : {
+          "type" : "string"
+        },
+        "needPassport" : {
+          "type" : "boolean"
+        },
+        "securityNameMasked" : {
+          "type" : "string"
+        },
+        "securityNameUsePrev" : {
+          "type" : "boolean"
+        },
+        "sendToBankEnabled" : {
+          "type" : "boolean"
+        },
+        "virtual" : {
+          "type" : "boolean"
+        }
+      },
+      "required" : [ "account", "addressList", "attContainer", "attachmentsList", "availableForPrinting", "cardAccType", "cardTypeItemNum", "cardholderName", "creditList", "departmentToClf", "docDate", "docType", "docTypeDesc", "enableNotifications", "fee", "feeCurr", "fullName", "mobileNumber", "needPassport", "securityNameMasked", "securityNameUsePrev", "sendToBankEnabled", "virtual" ]
+    },
+    "qrInit" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "longTicketStatus" : {
+          "type" : "string"
+        },
+        "pk" : {
+          "type" : "string"
+        },
+        "qrLink" : {
+          "type" : "string"
+        },
+        "responseCode" : {
+          "type" : "integer"
+        },
+        "resultCode" : {
+          "type" : "string"
+        },
+        "resultMessage" : {
+          "type" : "string"
+        }
+      },
+      "required" : [ "longTicketStatus", "pk", "qrLink", "responseCode", "resultCode", "resultMessage" ]
+    },
+    "responseCode" : {
+      "type" : "integer"
+    },
+    "resultCode" : {
+      "type" : "string"
+    },
+    "resultMessage" : {
+      "type" : "string"
+    },
+    "scretchInit" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "responseCode" : {
+          "type" : "integer"
+        },
+        "resultCode" : {
+          "type" : "string"
+        },
+        "resultMessage" : {
+          "type" : "string"
+        }
+      },
+      "required" : [ "responseCode", "resultCode", "resultMessage" ]
+    },
+    "smsInit" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "phone" : {
+          "type" : "string"
+        },
+        "responseCode" : {
+          "type" : "integer"
+        },
+        "resultCode" : {
+          "type" : "string"
+        },
+        "resultMessage" : {
+          "type" : "string"
+        },
+        "startDate" : {
+          "type" : "string"
+        }
+      },
+      "required" : [ "phone", "responseCode", "resultCode", "resultMessage", "startDate" ]
+    }
+  },
+  "required" : [ "authMethod", "authMethods", "checkResult", "checkSuccess", "doc", "qrInit", "responseCode", "resultCode", "resultMessage", "scretchInit", "smsInit" ],
+  "$schema" : "http://json-schema.org/draft-04/schema#"
+}

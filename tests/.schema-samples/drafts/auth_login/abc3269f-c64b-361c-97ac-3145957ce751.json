@@ -1,0 +1,208 @@
+{
+  "type" : "object",
+  "additionalProperties" : false,
+  "properties" : {
+    "accounts" : {
+      "type" : "array"
+    },
+    "basicPhone" : {
+      "type" : "string"
+    },
+    "clientInfo" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "clearPaspNum" : {
+          "type" : "string"
+        },
+        "female" : {
+          "type" : "boolean"
+        },
+        "fullName" : {
+          "type" : "string"
+        },
+        "gmapEnabled" : {
+          "type" : "boolean"
+        },
+        "inn" : {
+          "type" : "string"
+        },
+        "male" : {
+          "type" : "boolean"
+        },
+        "mdepEnabled" : {
+          "type" : "boolean"
+        },
+        "name1" : {
+          "type" : "string"
+        },
+        "name2" : {
+          "type" : "string"
+        },
+        "newSignAppletEnabled" : {
+          "type" : "boolean"
+        },
+        "newsCount" : {
+          "type" : "integer"
+        },
+        "nextDocNumber" : {
+          "type" : "integer"
+        },
+        "npdTaxCount" : {
+          "type" : "integer"
+        },
+        "otpEnabled" : {
+          "type" : "boolean"
+        },
+        "payName" : {
+          "type" : "string"
+        },
+        "paymentEnabled" : {
+          "type" : "boolean"
+        },
+        "rezident" : {
+          "type" : "boolean"
+        },
+        "sessionTimeout" : {
+          "type" : "integer"
+        },
+        "smsConfirmationExcluded" : {
+          "type" : "boolean"
+        },
+        "surname" : {
+          "type" : "string"
+        },
+        "tester" : {
+          "type" : "boolean"
+        },
+        "valEnabled" : {
+          "type" : "boolean"
+        },
+        "wuenabled" : {
+          "type" : "boolean"
+        }
+      },
+      "required" : [ "clearPaspNum", "female", "fullName", "gmapEnabled", "inn", "male", "mdepEnabled", "name1", "name2", "newSignAppletEnabled", "newsCount", "nextDocNumber", "npdTaxCount", "otpEnabled", "payName", "paymentEnabled", "rezident", "sessionTimeout", "smsConfirmationExcluded", "surname", "tester", "valEnabled", "wuenabled" ]
+    },
+    "featureCardPayList" : {
+      "type" : "array",
+      "items" : {
+        "type" : "object",
+        "additionalProperties" : false,
+        "properties" : {
+          "catId" : {
+            "type" : "integer"
+          },
+          "catStatus" : {
+            "type" : "string"
+          },
+          "reason" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "catId", "catStatus" ]
+      }
+    },
+    "featureDenyList" : {
+      "type" : "array",
+      "items" : {
+        "type" : "object",
+        "additionalProperties" : false,
+        "properties" : {
+          "featureDeny" : {
+            "type" : "integer"
+          },
+          "featureName" : {
+            "type" : "string"
+          },
+          "isFeatureDeny" : {
+            "type" : "boolean"
+          }
+        },
+        "required" : [ "featureDeny", "featureName", "isFeatureDeny" ]
+      }
+    },
+    "featureDialogTestList" : {
+      "type" : "array",
+      "items" : {
+        "type" : "object",
+        "additionalProperties" : false,
+        "properties" : {
+          "featureName" : {
+            "type" : "string"
+          },
+          "featureStatus" : {
+            "type" : "boolean"
+          }
+        },
+        "required" : [ "featureName", "featureStatus" ]
+      }
+    },
+    "forcePushStatus" : {
+      "type" : "integer"
+    },
+    "hasWesternUnionCountry" : {
+      "type" : "boolean"
+    },
+    "languageRU" : {
+      "type" : "boolean"
+    },
+    "lastUnreadNewsList" : {
+      "type" : "array"
+    },
+    "nameForGreeting" : {
+      "type" : "string"
+    },
+    "onboardingShown" : {
+      "type" : "array",
+      "items" : {
+        "type" : "object",
+        "additionalProperties" : false,
+        "properties" : {
+          "id" : {
+            "type" : "integer"
+          },
+          "isShown" : {
+            "type" : "integer"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "isShown", "name" ]
+      }
+    },
+    "pinChangeNeededCount" : {
+      "type" : "integer"
+    },
+    "pushActive" : {
+      "type" : "boolean"
+    },
+    "pushAvailable" : {
+      "type" : "integer"
+    },
+    "pushTargetPhoneName" : {
+      "type" : "string"
+    },
+    "sbpOperLimit" : {
+      "type" : "integer"
+    },
+    "sbpPhone" : {
+      "type" : "string"
+    },
+    "shouldPromptNewLoginAndPassword" : {
+      "type" : "boolean"
+    },
+    "thisPushTarget" : {
+      "type" : "boolean"
+    },
+    "ticket" : {
+      "type" : "string"
+    },
+    "warningBlock" : {
+      "type" : "boolean"
+    }
+  },
+  "required" : [ "accounts", "basicPhone", "clientInfo", "featureCardPayList", "featureDenyList", "featureDialogTestList", "forcePushStatus", "hasWesternUnionCountry", "languageRU", "lastUnreadNewsList", "nameForGreeting", "onboardingShown", "pinChangeNeededCount", "pushActive", "pushAvailable", "pushTargetPhoneName", "sbpOperLimit", "sbpPhone", "shouldPromptNewLoginAndPassword", "thisPushTarget", "ticket", "warningBlock" ],
+  "$schema" : "http://json-schema.org/draft-04/schema#"
+}

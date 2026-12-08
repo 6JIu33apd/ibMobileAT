@@ -13,7 +13,7 @@ import static ru.avangard.ibmobileat.api.ResponseCheck.success;
 
 public final class SchemaDraft {
     private static final ObjectMapper JSON = new ObjectMapper().enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
-    private static final Path SAMPLES = Path.of(".schema-samples/samples");
+    private static final Path SAMPLES = Path.of("tests/.schema-samples/samples");
 
     public static synchronized void capture(Endpoint endpoint, Object docType, Response response) {
         try {

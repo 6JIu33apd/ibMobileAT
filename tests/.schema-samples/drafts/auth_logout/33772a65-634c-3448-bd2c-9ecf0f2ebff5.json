@@ -1,0 +1,11 @@
+{
+  "type" : "object",
+  "additionalProperties" : false,
+  "properties" : {
+    "responseCode" : {
+      "type" : "integer"
+    }
+  },
+  "required" : [ "responseCode" ],
+  "$schema" : "http://json-schema.org/draft-04/schema#"
+}
